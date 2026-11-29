@@ -1,0 +1,38 @@
+{
+    "categories": [
+        {
+            "name": "Courses",
+            "match": [
+                "bio coop",
+                "monoprix",
+                "franprix",
+                "asie market",
+                "carrefour"
+            ]
+        },
+        {
+            "name": "Restaurant et commandes",
+            "match": [
+                "kfc"
+            ]
+        },
+        {
+            "name": "Essence",
+            "match": [
+                "ESSO"
+            ]
+        },
+        {
+            "name": "Meubles, déco,maison",
+            "match": [
+                "castorama"
+            ]
+        },
+        {
+            "name": "Dépenses médicales",
+            "match": [
+                "clinnique"
+            ]
+        }
+    ]
+}

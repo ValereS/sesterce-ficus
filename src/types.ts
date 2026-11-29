@@ -27,3 +27,13 @@ export interface BankProfile {
   detectionRegex: RegExp;
   parseTransactions: (text: string) => Transaction[];
 }
+
+export interface CategoriesConfig {
+  categories: CategoryConfig[]
+}
+
+export interface CategoryConfig {
+  name: string;
+  match: string[]
+}
+

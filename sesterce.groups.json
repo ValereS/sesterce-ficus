@@ -2,16 +2,16 @@
   "defaultGroup": "La Famille Raton",
   "groups": {
     "La Famille Raton": {
-      "members": ["Lisa", "Vaval"],
+      "members": ["Vaval", "Lisa"],
       "defaultPayer": "Vaval",
       "splitRatios": {
-        "Lisa": 1,
-        "Vaval": 2
+        "Vaval": 2,
+        "Lisa": 1
       },
       "currency": "EUR",
       "defaultCategory": "",
       "defaultComment": "",
-      "defaultTags": "",
+      "defaultTags": "SesterceFicus",
       "dateFormat": "YYYYMMDD"
     }
   }

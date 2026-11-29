@@ -2,12 +2,12 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import pdf from 'pdf-parse';
-import { loadConfig } from './config';
+import { loadConfig, formatDate, categorizer } from './config';
 import { banquePostaleProfile } from './profiles/banque-postale';
-import type { GroupConfig, Transaction } from './types';
+import type { CategoriesConfig, CategoryConfig, GroupConfig, Transaction } from './types';
 
 const DEFAULT_OUTPUT_DIR = 'output';
-const DEFAULT_OUTPUT_SUFFIX = '_sestercfiscus';
+const DEFAULT_OUTPUT_SUFFIX = '_sesterce-fiscus';
 
 async function main() {
   const args = process.argv.slice(2);
@@ -44,7 +44,7 @@ async function main() {
   const profile = banquePostaleProfile;
   console.log(`🏦 Detected bank profile: ${profile.name}`);
 
-  const { group } = loadConfig();
+  const { group, categoriesConfig } = loadConfig();
   console.log(`👥 Group Members: ${group.members.join(', ')}`);
   console.log(`💰 Default Payer: ${group.defaultPayer}`);
   console.log(`📊 Split Ratios:`, group.splitRatios);
@@ -59,7 +59,7 @@ async function main() {
   const csvFilename = `${pdfBasename}${outputSuffix}.csv`;
   const outputPath = path.join(outputDir, csvFilename);
 
-  const csv = generateSesterceCSV(transactions, group, profile.name);
+  const csv = generateSesterceCSV(transactions, group, categoriesConfig, profile.name);
   fs.writeFileSync(outputPath, csv);
 
   console.log(`✅ CSV generated: ${outputPath}`);
@@ -71,11 +71,11 @@ async function extractTextFromPDF(pdfPath: string): Promise<string> {
   return data.text;
 }
 
-function generateSesterceCSV(transactions: Transaction[], group: GroupConfig, profileName?: string): string {
+function generateSesterceCSV(transactions: Transaction[], group: GroupConfig, categoriesConfig: CategoriesConfig | undefined, profileName?: string): string {
   const { members, defaultPayer, splitRatios, currency, defaultCategory, defaultComment, defaultTags, dateFormat } = group;
 
   // Add "BqPt" to comment if this is Banque Postale
-  const comment = profileName === 'Banque Postale' ? `${defaultComment} BqPt`.trim() : defaultComment;
+  const comment = profileName === 'Banque Postale' ? `${defaultComment} BanquePostale`.trim() : defaultComment;
 
   // Calculate total ratio for splits
   const totalRatio = Object.values(splitRatios).reduce((sum, ratio) => sum + ratio, 0);
@@ -90,10 +90,10 @@ function generateSesterceCSV(transactions: Transaction[], group: GroupConfig, pr
 
   const csvData = transactions.map((t) => {
     const row: Record<string, string> = {
-      Date: dateFormat === 'YYYYMMDD' ? t.date.replace(/\//g, '') : t.date,
+      Date: dateFormat === 'YYYYMMDD' ? formatDate(t.date, dateFormat) : t.date,
       Title: t.description,
       Currency: currency,
-      Category: defaultCategory,
+      Category: categorizer(t.description, categoriesConfig) ?? defaultCategory,
       'Exchange Rate': '1.00',
       Comment: comment,  // ✅ Uses modified comment with "BqPt"
       Tags: defaultTags,

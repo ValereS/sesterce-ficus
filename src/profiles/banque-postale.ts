@@ -2,7 +2,7 @@
 import type { BankProfile, Transaction } from '../types';
 
 // Enable this to see debugging info
-const DEBUG = false;
+const DEBUG = true;
 
 // 🏷 TRANSACTION TYPE DETECTION (Debit/Credit based on keywords)
 const determineTransactionType = (description: string): boolean => {
@@ -110,13 +110,14 @@ export const banquePostaleProfile: BankProfile = {
       if (block.length === 0) continue;
 
       const date = block[0];
-      const content = block.slice(1).join(' ');
+      let content = block.slice(1).join(' ');
 
       // Extract payment date (DD.MM.YY)
       let paymentDate: string | null = null;
       const paymentDateMatch = content.match(/(\d{2}\.\d{2}\.\d{2})/);
       if (paymentDateMatch) {
         paymentDate = paymentDateMatch[1];
+        content = content.replace(paymentDate, '');
       }
 
       // Extract amount

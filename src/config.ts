@@ -65,6 +65,10 @@ export function loadConfig(): { group: GroupConfig; config: SesterceConfig, cate
 // Helper: Format date
 export function formatDate(dateStr: string, dateFormat: 'DD/MM/YYYY' | 'YYYYMMDD'): string {
   if (dateFormat === 'YYYYMMDD') {
+    if (dateStr.length===8) {
+      //assume ok
+      return dateStr;
+    }
     const [day, month, year] = dateStr.split('/');
     return `${year}${month.padStart(2, '0')}${day.padStart(2, '0')}`;
   }
@@ -77,7 +81,7 @@ export function categorizer(description: string, categoriesConfig: CategoriesCon
   console.log("looking for: ", description, " * ", description.length);
   const c = categoriesConfig.categories.find(category => {
     let k = category.match.some(matcher => {
-      const result = description.includes(matcher.toUpperCase());
+      const result = description.toUpperCase().includes(matcher.toUpperCase());
       console.log("value: ", result, "mathcr: ", matcher.toUpperCase(), " * ", matcher.length);
       return result;
     });

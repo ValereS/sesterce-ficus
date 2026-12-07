@@ -4,6 +4,7 @@ export interface Transaction {
   description: string;
   amount: number;
   isCredit: boolean;
+  shares?: number;
 }
 
 export interface GroupConfig {
@@ -25,7 +26,9 @@ export interface SesterceConfig {
 export interface BankProfile {
   name: string;
   detectionRegex: RegExp;
-  parseTransactions: (text: string) => Transaction[];
+  comments?: string[];
+  tags?: string[]
+  parseTransactions: (text: string | string[]) => Transaction[];
 }
 
 export interface CategoriesConfig {

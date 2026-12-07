@@ -48,14 +48,16 @@ const extractAmount = (text: string): number | null => {
 export const banquePostaleProfile: BankProfile = {
   name: 'Banque Postale',
   detectionRegex: /Compte Courant Postal|Banque Postale|IBAN : FL/i,
+  comments: ["BanquePostale"],
 
-  parseTransactions: (text: string, groupConfig?: {
+  parseTransactions: (text: string | string[], groupConfig?: {
     members: string[];
     defaultPayer: string;
     splitRatios: Record<string, number>;
   }): Transaction[] => {
     // 🧹 Clean up: Remove ONLY the 3-digit number after "CARTE NUMERO"
-    const cleanedText = text
+    const fullText = Array.isArray(text) ? text[0] : text;
+    const cleanedText = fullText
       .replace(/CARTE (?:NUMERO|NO|N°)[\s:]*\d{3}/gi, '')
       .replace(/\s+/g, ' ')
       .trim();

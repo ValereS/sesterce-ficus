@@ -4,34 +4,65 @@
             "name": "Courses",
             "match": [
                 "bio coop",
+                "BIOCOOP",
                 "monoprix",
                 "franprix",
                 "asie market",
-                "carrefour"
+                "carrefour",
+                "picard",
+                "intermarché",
+                "intermarche",
+                "LA SAUVAGERIE",
+                "LY STORE",
+                "SC-ACE MART",
+                "VIAND MA BOUCH"
             ]
         },
         {
             "name": "Restaurant et commandes",
             "match": [
-                "kfc"
+                "kfc",
+                "sushi",
+                "O P'TIT BANH M",
+                "LA SANTA CRUZ"
             ]
         },
         {
             "name": "Essence",
             "match": [
-                "ESSO"
+                "ESSO",
+                "RELAIS ORSAY",
+                "RELAIS DE LONG"
             ]
         },
         {
-            "name": "Meubles, déco,maison",
+            "name": "Meubles, déco, maison",
             "match": [
-                "castorama"
+                "castorama",
+                "BRICORAMA",
+                "LEROY MERLIN",
+                "Boulanger SA F",
+                "BRICOMARCHE"
             ]
         },
         {
             "name": "Dépenses médicales",
             "match": [
-                "clinnique"
+                "clinnique",
+                "PHARMA DU MARC",
+                "PHARMACIE"
+            ]
+        },
+        {
+            "name": "Internet",
+            "match": [
+                "The Walt Disne"
+            ]
+        },
+        {
+            "name": "Vacances / Week-end",
+            "match": [
+                "HONFLEUR"
             ]
         }
     ]
